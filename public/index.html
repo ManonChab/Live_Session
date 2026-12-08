@@ -24,9 +24,12 @@
     border: 3px solid #3a3d4a;
     border-radius: 4px;
   }
+  /* Whole-pixel scales only: 1x in the floating window, 2x with room. */
+  #stage.scene { width: 248px; }
+  @media (min-width: 520px) { #stage.scene { width: 496px; } }
   #stage-wrap { position: relative; }
   #stage-wrap[hidden] { display: none; }
-  #picker { display: flex; gap: 20px; align-items: center; }
+  #picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; align-items: center; }
   #picker[hidden] { display: none; }
   .choice {
     cursor: pointer;
@@ -164,6 +167,10 @@
       <img src="/art/chef-theme/pixellab/character/base.png" alt="Chef portrait" width="192" height="192" />
       <div>Chef</div>
     </div>
+    <div class="choice" data-style="knight">
+      <img src="/art/knight-theme/portrait.png" alt="Knight portrait" width="192" height="192" />
+      <div>Knight</div>
+    </div>
     <button id="picker-return-btn" hidden>Return</button>
   </div>
 
@@ -192,6 +199,7 @@
     <div id="skills-detail"><span class="empty">Select a skill to view details.</span></div>
   </div>
 
+  <script src="scene-themes.js"></script>
   <script src="avatar.js"></script>
   <script src="skills.js"></script>
 </body>

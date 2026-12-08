@@ -34,8 +34,8 @@ app.get('/state', (req, res) => res.json(current));
 
 // A style maps 1:1 to a background theme -- the portrait picker chooses
 // both together.
-const KNOWN_STYLES = ['developer', 'chef'];
-const KNOWN_BACKGROUNDS = ['none', 'developer', 'chef'];
+const KNOWN_STYLES = ['developer', 'chef', 'knight'];
+const KNOWN_BACKGROUNDS = ['none', 'developer', 'chef', 'knight'];
 
 app.get('/avatar-config', (req, res) => {
   res.json(readAvatarConfig());

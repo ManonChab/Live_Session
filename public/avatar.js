@@ -574,6 +574,17 @@ function updateLabel() {
     : `waiting for a Claude Code session — ${currentState}`;
 }
 
+// Scene themes bring their own canvas shape; every other theme uses the
+// default declared in index.html.
+const DEFAULT_STAGE = { width: stage.width, height: stage.height };
+
+function fitStageTo(theme) {
+  const { width, height } = SCENE_THEMES[theme] || DEFAULT_STAGE;
+  stage.width = width;
+  stage.height = height;
+  stage.classList.toggle('scene', theme in SCENE_THEMES);
+}
+
 function startRenderLoop() {
   let frame = 0;
   let lastFrameTime = 0;
@@ -585,7 +596,10 @@ function startRenderLoop() {
         frame += 1;
         lastFrameTime = t;
       }
-      if (REAL_ART_THEMES.has(currentBackground)) {
+      if (currentBackground in SCENE_THEMES) {
+        // The scene itself shows the state, so no pulse overlay on top.
+        renderSceneInto(stageCtx, currentBackground, currentState, t);
+      } else if (REAL_ART_THEMES.has(currentBackground)) {
         renderRealBackgroundInto(stageCtx, stage.width, stage.height, currentBackground);
         // A per-theme tailored effect (drawn behind the character, since
         // both are "part of the scene the character stands in front of")
@@ -632,6 +646,7 @@ function showStage() {
   styleBtn.hidden = false;
   skillsBtn.hidden = false;
   testStateBtn.hidden = false;
+  fitStageTo(currentBackground);
   connectSocket();
   if (!renderLoopStarted) {
     renderLoopStarted = true;
@@ -692,7 +707,7 @@ drawSkillsIcon();
 async function init() {
   const config = await loadAvatarConfig();
   currentBackground = config.background || 'developer';
-  if (config.style === 'developer') {
+  if (REAL_ART_THEMES.has(config.style) || config.style in SCENE_THEMES) {
     currentStyle = config.style;
     showStage();
   } else {
