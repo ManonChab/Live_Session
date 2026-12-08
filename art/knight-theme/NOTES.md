@@ -10,7 +10,8 @@ no PixelLab generations and no API key.
 | error | `error.png` | Fleeing the galloping, fire-breathing dragon |
 
 Each sheet holds 45 frames of 248x120, five to a row, played at 15 fps (a 3 s
-loop). `portrait.png` is the 64x64 picker card.
+loop). `portrait.png` is the 96x96 picker card, a head-and-shoulders view on
+transparency, matching the Developer portrait.
 
 ## Regenerating
 
@@ -19,7 +20,7 @@ node scripts/knight/build.mjs
 ```
 
 The scenes are in `scripts/knight/`: `build.mjs` (poses and timing),
-`dragon.mjs`, `forest.mjs`, `draw.mjs` (shared helpers). The frame size, frame
+`dragon.mjs`, `forest.mjs`, `portrait.mjs`, `draw.mjs` (shared helpers). The frame size, frame
 count and column count are repeated in `public/scene-themes.js`; change both
 together.
 

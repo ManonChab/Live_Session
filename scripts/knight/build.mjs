@@ -9,11 +9,12 @@ import { encodePNG } from "./vendor/pixelfx/tools/lib/png.mjs";
 import { W, H, FLOOR, color, ramp, outlined } from "./draw.mjs";
 import { drawDragon } from "./dragon.mjs";
 import { forest } from "./forest.mjs";
+import { portrait } from "./portrait.mjs";
 
 const FPS = 15;
 const OUT = new URL("../../art/knight-theme/", import.meta.url);
 // public/scene-themes.js reads the sheets with these same numbers
-const SHEET_COLUMNS = 5, PORTRAIT = 64;
+const SHEET_COLUMNS = 5;
 
 // the knight's pixels for a pose, feet at (x, floor); mirrored to face left
 function drawKnight(frame, pose, x, { mirror = false, lift = 0 } = {}) {
@@ -90,7 +91,6 @@ const COMBO_POSES = [
   [BACK_AT + HOP, GUARD],
 ].map(([time, pose, how]) => [time, gripped(pose), how]);
 const HITS = combo.act.hits.map((hit) => hit.t);
-const GUARD_POSE = gripped(GUARD);
 
 function working() {
   let strikes;
@@ -182,19 +182,6 @@ function spriteSheet(frames) {
     for (let y = 0; y < H; y++) sheet.set(frame.subarray(y * W * 4, (y + 1) * W * 4), ((top + y) * sheetWidth + left) * 4);
   });
   return encodePNG(sheetWidth, H * rows, sheet);
-}
-
-// the picker card: the knight on guard, cropped square from the forest
-function portrait() {
-  const frame = createFrame(W, H), x = 124, left = x - 28, top = FLOOR - 52;
-  drawKnight(frame, GUARD_POSE, x);
-  const picture = composite(frame, new Uint8ClampedArray(W * H * 4), forest(0, 1, false));
-  const square = new Uint8ClampedArray(PORTRAIT * PORTRAIT * 4);
-  for (let y = 0; y < PORTRAIT; y++) {
-    const start = ((top + y) * W + left) * 4;
-    square.set(picture.subarray(start, start + PORTRAIT * 4), y * PORTRAIT * 4);
-  }
-  return encodePNG(PORTRAIT, PORTRAIT, square);
 }
 
 mkdirSync(OUT, { recursive: true });

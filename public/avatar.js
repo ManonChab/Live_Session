@@ -597,8 +597,9 @@ function startRenderLoop() {
         lastFrameTime = t;
       }
       if (currentBackground in SCENE_THEMES) {
-        // The scene itself shows the state, so no pulse overlay on top.
         renderSceneInto(stageCtx, currentBackground, currentState, t);
+        // The scene itself shows working, so only error adds the red pulse.
+        if (currentState === 'error') drawStatePulseOverlay(stageCtx, stage, currentState, t);
       } else if (REAL_ART_THEMES.has(currentBackground)) {
         renderRealBackgroundInto(stageCtx, stage.width, stage.height, currentBackground);
         // A per-theme tailored effect (drawn behind the character, since
