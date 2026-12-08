@@ -25,8 +25,8 @@
     border-radius: 4px;
   }
   /* Whole-pixel scales only: 1x in the floating window, 2x with room. */
-  #stage.scene { width: 248px; }
-  @media (min-width: 520px) { #stage.scene { width: 496px; } }
+  #stage.wide { width: 248px; }
+  @media (min-width: 520px) { #stage.wide { width: 496px; } }
   #stage-wrap { position: relative; }
   #stage-wrap[hidden] { display: none; }
   #picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; align-items: center; }
@@ -159,12 +159,8 @@
       <img src="/art/developer-theme/pixellab/v2/portrait/portrait.png" alt="Developer portrait" width="192" height="192" />
       <div>Developer</div>
     </div>
-    <!-- No separate portrait generated for chef -- character/base.png is
-         already a front-facing waist-up bust (the theme's own spec, see
-         art/chef-theme/pixellab/NOTES.md), so it doubles as the picker
-         card image for free. -->
     <div class="choice" data-style="chef">
-      <img src="/art/chef-theme/pixellab/character/base.png" alt="Chef portrait" width="192" height="192" />
+      <img src="/art/chef-theme/pixelfx/portrait.png" alt="Chef portrait" width="192" height="192" />
       <div>Chef</div>
     </div>
     <div class="choice" data-style="knight">

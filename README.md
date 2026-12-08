@@ -26,8 +26,8 @@
 ## ✨ What can I do with it?
 
 - Watch the avatar react in real time to Claude Code hook events (`SessionStart`, `PreToolUse`, `PostToolUse`, errors, `Stop`) over a WebSocket — no polling.
-- Pick between hand-finished character themes (Developer, Chef) generated with [PixelLab](https://www.pixellab.ai/), each with its own animated background touch (a procedural day/night window cycle; a stove that flares up on error).
-- Or pick the Knight, drawn entirely in code: resting by a campfire when idle, fighting a dragon while working, and running from it on error.
+- Pick the Developer theme, generated with [PixelLab](https://www.pixellab.ai/), with a procedural day/night cycle in its window while working.
+- Or pick a theme drawn entirely in code: the Knight (resting by a campfire, fighting a dragon, running from it) or the Chef (wiping the counter, chopping and tossing, facing a stove fire).
 - Browse every Claude skill installed at the personal and project level, read its full body, and copy `/skill-name` to the clipboard to invoke it — without leaving the avatar.
 - Run it as a normal browser tab, or as a standalone floating app window (`npm run start:floating`) that behaves like a real desktop widget.
 - Wire and unwire the whole thing from any Claude Code project with one command each (`npm run setup` / `npm run teardown`).
@@ -48,7 +48,7 @@
 | Phase | Status |
 |---|---|
 | v1 — live avatar + skills browser ([Epic #1](https://github.com/ManonChab/8bit/issues/1)) | ✅ Done |
-| Visual Design & Art Direction ([Epic #4](https://github.com/ManonChab/8bit/issues/4)) | 🚧 In progress — 2 of 5 planned background themes shipped, plus a code-drawn Knight theme |
+| Visual Design & Art Direction ([Epic #4](https://github.com/ManonChab/8bit/issues/4)) | 🚧 In progress — 2 of 5 planned background themes shipped, plus a code-drawn Knight theme and a code-drawn remake of Chef |
 
 <a id="how-can-i-try-it"></a>
 ## 🚀 How can I try it?
@@ -95,10 +95,11 @@ Node.js + Express + `ws` serve the avatar and receive Claude Code's hooks; the f
 ├── scripts/
 │   ├── setup.js / teardown.js  # Wire/unwire Claude Code hooks
 │   ├── knight/                  # Renders the Knight theme's art (uses a vendored part of pixelfx)
+│   ├── chef/                    # Renders the Chef theme's art
 │   └── pixellab/                # One-off scripts calling the PixelLab API directly
 ├── art/                      # Sprites and backgrounds, one folder per theme
 │   ├── developer-theme/       # PixelLab-generated character, background, animations
-│   ├── chef-theme/            # PixelLab-generated stills
+│   ├── chef-theme/            # Sprite sheets from scripts/chef/ (old PixelLab stills kept)
 │   └── knight-theme/          # Sprite sheets rendered by scripts/knight/
 ├── test/                     # node:test unit tests
 ├── retro/                    # Dated retrospectives: spend audits, process fixes
@@ -111,8 +112,8 @@ A few decisions worth calling out:
 
 - **No frontend build tool.** Plain HTML/CSS/canvas JS served directly by Express, so the whole setup is `git clone` + `npm install` + `npm start`.
 - **Passive-observer, not an SDK-driven agent.** The server only listens to Claude Code's HTTP hooks and maps them to a state — there's no documented API to reach into an already-running interactive session, so this was the only architecture that didn't require replacing that session's input point (see `future-ideas.md`).
-- **Procedural art before paid art.** The window's day/night cycle and the chef theme's error-state stove fire are drawn with canvas primitives, not generated — no PixelLab spend for motion that didn't need final-art fidelity to evaluate.
-- **A whole theme with no generation spend.** The Knight is rendered by `node scripts/knight/build.mjs` from the skeleton, sword moves and fire effects of [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, license kept in `scripts/knight/vendor/pixelfx/`), with a dragon and forest drawn for this project.
+- **Procedural art before paid art.** The window's day/night cycle is drawn with canvas primitives, not generated — no PixelLab spend for motion that didn't need final-art fidelity to evaluate.
+- **Whole themes with no generation spend.** The Chef is rendered by `node scripts/chef/build.mjs`, and the Knight by `node scripts/knight/build.mjs` from the skeleton, sword moves and fire effects of [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, license kept in `scripts/knight/vendor/pixelfx/`), with a dragon and forest drawn for this project.
 - **Raw HTTP calls to the PixelLab API, not its SDK**, in `scripts/pixellab/` — the SDK's response model assumes USD billing and crashed on this account's "generations" billing *after* a call had already charged; every call now dumps its raw JSON response to disk before parsing it.
 - **A dated retro before every new art pass** (`retro/`) — added after roughly two-thirds of the first PixelLab pass's spend turned out wasted or never shipped; `CLAUDE.md` makes reading the latest retro's checklist mandatory before the next one.
 - **The floating window uses Chrome/Edge `--app` mode, not Electron** — a real chromeless app window without a ~100MB+ desktop-runtime dependency for a one-person local tool.

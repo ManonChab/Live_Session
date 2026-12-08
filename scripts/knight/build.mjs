@@ -5,16 +5,14 @@ import { createFrame, clearFrame, createFx, composite, painterFor, posed, posedP
 import * as campfire from "./vendor/pixelfx/src/fx/fire/campfire.js";
 import * as breath from "./vendor/pixelfx/src/fx/fire/fire-breath.js";
 import * as combo from "./vendor/pixelfx/src/fx/moves/sword-combo.js";
-import { encodePNG } from "./vendor/pixelfx/tools/lib/png.mjs";
 import { W, H, FLOOR, color, ramp, outlined } from "./draw.mjs";
 import { drawDragon } from "./dragon.mjs";
 import { forest } from "./forest.mjs";
 import { portrait } from "./portrait.mjs";
+import { spriteSheet } from "./sheet.mjs";
 
 const FPS = 15;
 const OUT = new URL("../../art/knight-theme/", import.meta.url);
-// public/scene-themes.js reads the sheets with these same numbers
-const SHEET_COLUMNS = 5;
 
 // the knight's pixels for a pose, feet at (x, floor); mirrored to face left
 function drawKnight(frame, pose, x, { mirror = false, lift = 0 } = {}) {
@@ -173,21 +171,10 @@ function render(scene) {
   });
 }
 
-// all frames of one state in a single image, read left to right, top to bottom
-function spriteSheet(frames) {
-  const rows = Math.ceil(frames.length / SHEET_COLUMNS), sheetWidth = W * SHEET_COLUMNS;
-  const sheet = new Uint8ClampedArray(sheetWidth * H * rows * 4);
-  frames.forEach((frame, i) => {
-    const left = (i % SHEET_COLUMNS) * W, top = Math.floor(i / SHEET_COLUMNS) * H;
-    for (let y = 0; y < H; y++) sheet.set(frame.subarray(y * W * 4, (y + 1) * W * 4), ((top + y) * sheetWidth + left) * 4);
-  });
-  return encodePNG(sheetWidth, H * rows, sheet);
-}
-
 mkdirSync(OUT, { recursive: true });
 for (const scene of [idle, working, error]) {
   const frames = render(scene);
-  writeFileSync(new URL(`${scene.name}.png`, OUT), spriteSheet(frames));
+  writeFileSync(new URL(`${scene.name}.png`, OUT), spriteSheet(frames, W, H));
   console.log(scene.name, frames.length, "frames");
 }
 writeFileSync(new URL("portrait.png", OUT), portrait());

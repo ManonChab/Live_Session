@@ -1,5 +1,8 @@
 # Chef character + kitchen background — PixelLab generation notes
 
+> **No longer live.** The app now uses the code-drawn chef in
+> [`../pixelfx/`](../pixelfx/NOTES.md). Kept for reference.
+
 Related: [Visual epic #4](https://github.com/ManonChab/8bit/issues/4), [Chef theme #11](https://github.com/ManonChab/8bit/issues/11)
 
 Generated via `scripts/pixellab/generate_chef_stills.py`, calling

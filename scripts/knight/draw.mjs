@@ -39,7 +39,7 @@ export function tube(p, points, tones, texture) {
     if (!best) return;
     const lit = best.nx * LIGHT[0] + best.ny * LIGHT[1] + Math.sqrt(Math.max(0, 1 - best.d * best.d)) * LIGHT[2];
     let tone = lit > 0.82 ? 0 : lit > 0.55 ? 1 : lit > 0.15 ? 2 : 3;
-    if (texture) tone += texture(x, y, best);
+    if (texture) tone += texture(x, y, { ...best, lit });
     return tones[Math.max(0, Math.min(tones.length - 1, tone))];
   });
 }

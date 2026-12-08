@@ -26,8 +26,8 @@
 ## ✨ ¿Qué puedo hacer con esto?
 
 - Ver al avatar reaccionar en tiempo real a los hooks de Claude Code (`SessionStart`, `PreToolUse`, `PostToolUse`, errores, `Stop`) por WebSocket — sin polling.
-- Elegir entre temas de personaje terminados a mano (Developer, Chef) generados con [PixelLab](https://www.pixellab.ai/), cada uno con su propio detalle animado de fondo (un ciclo día/noche procedural en la ventana; una cocina que se enciende en el estado de error).
-- O elegir el Knight (caballero), dibujado íntegramente con código: descansa junto a una hoguera en reposo, lucha contra un dragón mientras trabaja y huye de él cuando hay un error.
+- Elegir el tema Developer, generado con [PixelLab](https://www.pixellab.ai/), con un ciclo día/noche procedural en la ventana mientras trabaja.
+- O elegir un tema dibujado íntegramente con código: el Knight (descansa junto a una hoguera, lucha contra un dragón, huye de él) o el Chef (limpia la encimera, corta y saltea, se enfrenta a un incendio en la cocina).
 - Explorar cada skill de Claude instalada a nivel personal y de proyecto, leer su contenido completo, y copiar `/skill-name` al portapapeles para invocarla — sin salir del avatar.
 - Ejecutarlo como una pestaña normal del navegador, o como una ventana flotante independiente (`npm run start:floating`) que se comporta como un widget de escritorio real.
 - Conectar y desconectar todo el sistema desde cualquier proyecto de Claude Code con un solo comando cada uno (`npm run setup` / `npm run teardown`).
@@ -48,7 +48,7 @@
 | Fase | Estado |
 |---|---|
 | v1 — avatar en vivo + navegador de skills ([Epic #1](https://github.com/ManonChab/8bit/issues/1)) | ✅ Hecho |
-| Diseño visual y dirección de arte ([Epic #4](https://github.com/ManonChab/8bit/issues/4)) | 🚧 En progreso — 2 de 5 temas de fondo planeados ya publicados, más un tema Knight dibujado con código |
+| Diseño visual y dirección de arte ([Epic #4](https://github.com/ManonChab/8bit/issues/4)) | 🚧 En progreso — 2 de 5 temas de fondo planeados ya publicados, más un tema Knight y una nueva versión del Chef dibujados con código |
 
 <a id="como-lo-pruebo"></a>
 ## 🚀 ¿Cómo lo pruebo?
@@ -95,10 +95,11 @@ Node.js + Express + `ws` sirven el avatar y reciben los hooks de Claude Code; el
 ├── scripts/
 │   ├── setup.js / teardown.js  # Conecta/desconecta los hooks de Claude Code
 │   ├── knight/                  # Genera el arte del tema Knight (usa una parte copiada de pixelfx)
+│   ├── chef/                    # Genera el arte del tema Chef
 │   └── pixellab/                # Scripts puntuales que llaman directamente a la API de PixelLab
 ├── art/                      # Sprites y fondos, una carpeta por tema
 │   ├── developer-theme/       # Personaje, fondo y animaciones generados con PixelLab
-│   ├── chef-theme/            # Imágenes fijas generadas con PixelLab
+│   ├── chef-theme/            # Hojas de sprites de scripts/chef/ (se conservan las imágenes de PixelLab)
 │   └── knight-theme/          # Hojas de sprites generadas por scripts/knight/
 ├── test/                     # Tests unitarios con node:test
 ├── retro/                    # Retrospectivas con fecha: auditorías de gasto, mejoras de proceso
@@ -111,8 +112,8 @@ Algunas decisiones que vale la pena señalar:
 
 - **Sin herramienta de build en el frontend.** HTML/CSS/canvas JS plano servido directamente por Express, así que toda la instalación es `git clone` + `npm install` + `npm start`.
 - **Observador pasivo, no un agente controlado por SDK.** El servidor solo escucha los hooks HTTP de Claude Code y los traduce a un estado — no existe una API documentada para intervenir en una sesión interactiva ya en marcha, así que esta fue la única arquitectura que no exigía reemplazar el punto de entrada de esa sesión (ver `future-ideas.md`).
-- **Arte procedural antes que arte de pago.** El ciclo día/noche de la ventana y la cocina en llamas del estado de error del tema Chef están dibujados con primitivas de canvas, no generados — cero gasto en PixelLab para movimiento que no necesitaba calidad de arte final para evaluarse.
-- **Un tema entero sin gastar generaciones.** El Knight se genera con `node scripts/knight/build.mjs` a partir del esqueleto, los golpes de espada y los efectos de fuego de [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, licencia incluida en `scripts/knight/vendor/pixelfx/`), con un dragón y un bosque dibujados para este proyecto.
+- **Arte procedural antes que arte de pago.** El ciclo día/noche de la ventana está dibujado con primitivas de canvas, no generado — cero gasto en PixelLab para movimiento que no necesitaba calidad de arte final para evaluarse.
+- **Temas enteros sin gastar generaciones.** El Chef se genera con `node scripts/chef/build.mjs`, y el Knight con `node scripts/knight/build.mjs` a partir del esqueleto, los golpes de espada y los efectos de fuego de [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, licencia incluida en `scripts/knight/vendor/pixelfx/`), con un dragón y un bosque dibujados para este proyecto.
 - **Llamadas HTTP directas a la API de PixelLab, no a su SDK**, en `scripts/pixellab/` — el modelo de respuesta del SDK asume facturación en USD y fallaba en esta cuenta, que factura en "generaciones", *después* de que la llamada ya había cobrado; ahora cada llamada vuelca su respuesta JSON cruda a disco antes de parsearla.
 - **Una retro con fecha antes de cada nueva tanda de arte** (`retro/`) — añadida después de que aproximadamente dos tercios del gasto de la primera tanda en PixelLab resultara desperdiciado o nunca llegara a publicarse; `CLAUDE.md` hace obligatorio leer la checklist de la última retro antes de empezar la siguiente.
 - **La ventana flotante usa el modo `--app` de Chrome/Edge, no Electron** — una ventana de app real sin barra de navegador, sin añadir una dependencia de runtime de escritorio de ~100MB+ para una herramienta local de una sola persona.

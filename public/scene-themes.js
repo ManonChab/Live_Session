@@ -1,7 +1,8 @@
 // Themes whose art is a finished scene per state (character and background
-// together), packed into one sprite sheet each. The knight's sheets are built
-// by scripts/knight/build.mjs, which uses these same frame numbers.
+// together), packed into one sprite sheet each. The sheets are built by
+// scripts/<theme>/build.mjs, which renders these same frame numbers.
 const SCENE_THEMES = {
+  chef: { base: '/art/chef-theme/pixelfx', width: 220, height: 190, frames: 45, columns: 5, frameMs: 1000 / 15 },
   knight: { base: '/art/knight-theme', width: 248, height: 120, frames: 45, columns: 5, frameMs: 1000 / 15 },
 };
 const SCENE_SHEET_BY_STATE = { idle: 'idle', active: 'working', error: 'error' };
